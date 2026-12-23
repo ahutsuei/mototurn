@@ -9,4 +9,4 @@
 
 這是互動原型，不使用真實 GPS。待轉區位置與燈號為模擬，未核實現場規定。實際行駛請依現場標誌、號誌與標線。
 
-地圖資料 © OpenStreetMap contributors（ODbL）。店名搜尋使用 Nominatim，路線使用 Valhalla 機車模式，地圖元件使用 Leaflet。
+地圖資料 © OpenStreetMap contributors（ODbL）。店名搜尋使用 Nominatim，路線使用 Valhalla 機車模式，地圖元件使用 Leaflet。 語音提示以 Kokoro（Apache 2.0）合成。

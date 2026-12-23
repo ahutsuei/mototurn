@@ -9,7 +9,7 @@ const json=async url=>{const r=await fetch(url);if(!r.ok)throw Error('資料載�
 const mapData=json('data/douliu-map.json');mapData.catch(()=>{});
 let dest=null,routeCache={},query='',results=[],searchNo=0;
 let map=null,marker=null,trip=null,epoch=0,frame=0,last=0;
-let s=0,playing=false,mode='full',follow=true,waitLeft=0,waited=null,shown='',simIndex=0,clipTimer=0;
+let s=0,playing=false,mode='full',follow=true,waitLeft=0,waited=null,shown='',simIndex=0;
 
 /* ---------- 搜尋路段與店名 ---------- */
 const localPlaces=mapData.then(d=>{
@@ -205,14 +205,22 @@ function phase(){
   }
   return null;
 }
-function silence(){clearTimeout(clipTimer);$('approachAudio')?.pause();$('navigationAudio')?.pause();}
-function speak(id){
-  silence();if(!voiceOn())return;
-  const [el,a,b]=id==='right'?['approachAudio',0,3.2]:['navigationAudio',...{enter:[10,13.8],wait:[16.4,18.8],go:[23.3,27]}[id]];
-  const audio=$(el);if(!audio)return;
-  try{audio.currentTime=a;}catch{}
-  audio.play().catch(()=>{});clipTimer=setTimeout(()=>audio.pause(),(b-a)*1000);
-}
+// 標準國語錄音，每台裝置聽到的都一樣
+const VOICES={f1:'女聲一',f2:'女聲二',m1:'男聲'},VOICE_KEY='mototurn-voice';
+let voiceId='f1';
+try{const v=localStorage.getItem(VOICE_KEY);if(VOICES[v])voiceId=v;}catch{}
+const clip=new Audio();clip.preload='auto';
+const clipUrl=id=>`media/voice/${voiceId}-${id}.mp3`;
+const preloadVoice=()=>['right','enter','wait','go'].forEach(id=>fetch(clipUrl(id)).catch(()=>{}));
+function silence(){clip.pause();}
+function playClip(id){clip.src=clipUrl(id);clip.play().catch(e=>{if(e.name!=='AbortError')toast('語音無法播放，請使用畫面提示');});}
+function speak(id){silence();if(voiceOn())playClip(id);}
+// iPhone 要先在點按當下播放過一次，之後的提醒才會出聲
+let unlocked=false;
+function unlockVoice(){if(unlocked)return;unlocked=true;preloadVoice();clip.muted=true;clip.src=clipUrl('right');clip.play().catch(()=>{}).finally(()=>{clip.pause();clip.muted=false;});}
+const voiceSettings=()=>`<style>.rr-voice{padding:18px 0;border-bottom:1px solid #DAE7DC}.rr-voice label{display:block;font-size:15px;font-weight:500;margin-bottom:10px}.rr-voice div{display:flex;gap:8px}.rr-voice select{flex:1;min-width:0;border:1px solid #B9D0BF;border-radius:12px;padding:11px;font:inherit;font-size:14px;background:#fff;color:#0F3B27}.rr-voice button{padding:11px 16px;font-size:14px}</style><div class="rr-voice"><label for="rrVoice">選擇語音</label><div><select id="rrVoice">${Object.entries(VOICES).map(([id,name])=>`<option value="${id}" ${id===voiceId?'selected':''}>${name}</option>`).join('')}</select><button class="primary" id="rrVoiceTest">試聽</button></div></div>`;
+document.addEventListener('change',e=>{if(e.target.id!=='rrVoice')return;voiceId=e.target.value;try{localStorage.setItem(VOICE_KEY,voiceId);}catch{}playClip('right');preloadVoice();});
+document.addEventListener('click',e=>{if(e.target.closest?.('#rrVoiceTest'))playClip('right');});
 
 /* ---------- 地圖畫面 ---------- */
 function html(){
@@ -247,7 +255,7 @@ function showNext(){
   $('rrNext').textContent=g.name?'下一個路口：'+g.name:'前方目的地：'+(dest?dest.name:'斗六火車站');$('rrNextSub').textContent=far+g.text;
 }
 function stop(){playing=false;cancelAnimationFrame(frame);silence();update();}
-function run(next){mode=next;playing=true;shown=null;last=performance.now();cancelAnimationFrame(frame);update();frame=requestAnimationFrame(tick);}
+function run(next){unlockVoice();mode=next;playing=true;shown=null;last=performance.now();cancelAnimationFrame(frame);update();frame=requestAnimationFrame(tick);}
 function tick(time){
   if(!playing||!map)return;
   const dt=Math.min(.1,Math.max(0,(time-last)/1000));last=time;
@@ -324,5 +332,5 @@ async function mount(){
   }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop();});
-return {html,card,mount,destroy};
+return {html,card,mount,destroy,voiceSettings};
 })();
