@@ -210,7 +210,7 @@ const VOICES={f1:'女聲一',f2:'女聲二',m1:'男聲'},VOICE_KEY='mototurn-voi
 let voiceId='f1';
 try{const v=localStorage.getItem(VOICE_KEY);if(VOICES[v])voiceId=v;}catch{}
 const clip=new Audio();clip.preload='auto';
-const clipUrl=id=>`media/voice/${voiceId}-${id}.mp3`;
+const clipUrl=id=>`media/voice/${voiceId}-${id}.mp3?v=2`;
 const preloadVoice=()=>['right','enter','wait','go'].forEach(id=>fetch(clipUrl(id)).catch(()=>{}));
 function silence(){clip.pause();}
 function playClip(id){clip.src=clipUrl(id);clip.play().catch(e=>{if(e.name!=='AbortError')toast('語音無法播放，請使用畫面提示');});}
