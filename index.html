@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f5f7"><title>MotoTurn｜互動 App 原型</title><meta name="description" content="可點按、搜尋、拖曳地圖的 MotoTurn App 原型，包含首頁、目的地、路線預覽與待轉導航。"><link rel="stylesheet" href="prototype.css"><link rel=stylesheet href=reminder-settings.css><link rel=stylesheet href=map-browser.css><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="real-road.css"></head><body>
+<svg class="icon-library" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2ZM9 3v15M15 6v15"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="white"/><circle cx="16" cy="17" r="3" fill="white"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9ZM17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><path d="M7 20V8a3 3 0 0 1 3-3h9M15 2l4 3-4 3"/><circle cx="7" cy="20" r="2"/></symbol>
+</defs></svg>
+<header class="site-header"><a href="./" class="site-brand">MotoTurn</a><a href="demo.html">觀看影片 Demo</a></header>
+<main class="workspace"><section class="intro"><p class="eyebrow">可操作的 APP 原型</p><h1>從出發，<br>到下一個路口。</h1><p class="intro-description">探索雲科大到斗六火車站的真實路網，播放整段路線。</p><p class="interaction-hint">地圖可用滑鼠拖曳、滾輪縮放。</p><div class="journey" aria-label="目前操作流程"><span data-step="home" class="current">首頁</span><i></i><span data-step="search">目的地</span><i></i><span data-step="route">路線</span><i></i><span data-step="nav">導航</span></div>
+<section class="sim-controller" id="simController" hidden><div class="controller-heading"><label for="tripProgress">模擬進度</label><span id="progressTime">0 / 32 秒</span></div><input id="tripProgress" type="range" min="0" max="32" step="0.1" value="0"><div class="scene-buttons"><button data-jump=reminder>提前靠右</button><button data-jump="10">進入待轉區</button><button data-jump="17">停等號誌</button><button data-jump="23">綠燈通行</button></div></section>
+<div class="intro-actions"><button id="resetApp">回到首頁</button><a href="demo.html">影片版</a></div><p class="prototype-note">真實路網＋獨立待轉情境示範。<br>此版本不使用真實 GPS，也不讀取 Google Maps 導航。</p></section>
+<section class="phone-wrap" aria-label="MotoTurn App 手機原型"><div class="phone"><div class="statusbar"><span>9:41</span><div class="island"></div><span class="signal">5G <i></i></span></div><div id="app" class="app" aria-live="off"></div><div class="home-indicator"></div><div id="toast" class="toast" role="status" hidden></div></div></section></main>
+<dialog id="stopDialog"><h2>結束這次示範？</h2><p>可回到路線預覽，再次開始導航。</p><div class="dialog-actions"><button id="cancelStop" class="secondary">繼續示範</button><button id="confirmStop" class="primary">結束導航</button></div></dialog>
+<audio id="navigationAudio" preload="metadata" src="media/mototurn-minimal-voice.wav"></audio><audio id="approachAudio" preload="metadata" src="media/approach-reminder.wav"></audio><script src="prototype-model.js" defer></script><script src="vendor/leaflet/leaflet.js" defer></script><script src="real-road.js" defer></script><script src="prototype.js" defer></script></body></html>
