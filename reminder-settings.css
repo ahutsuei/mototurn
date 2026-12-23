@@ -3,7 +3,7 @@
 .distance-heading label{font-size:15px;font-weight:500}
 .distance-heading output{font-size:18px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
 .distance-setting input[type=range]{width:100%;height:5px;margin:25px 0 12px;accent-color:var(--blue);cursor:pointer}
-.distance-scale{display:flex;justify-content:space-between;color:#96a1af;font-size:12px}
+.distance-scale{display:flex;justify-content:space-between;color:#587265;font-size:12px}
 .distance-help{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
-.distance-help small{font-size:12px;color:#9ba5b2}
+.distance-help small{font-size:12px;color:#587265}
 .distance-help button{font-size:12px;color:var(--blue)}

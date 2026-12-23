@@ -1,10 +1,10 @@
 .browse-panel{bottom:288px}
 .browse-sheet{bottom:69px;padding-top:21px}
-.browse-sheet .eyebrow{font-size:12px;color:#96a2b1;margin:0 0 8px}
+.browse-sheet .eyebrow{font-size:12px;color:#587265;margin:0 0 8px}
 .browse-sheet h2{font-size:20px;line-height:1.5;margin:0 0 8px;font-weight:650;letter-spacing:-.3px}
-.browse-detail{font-size:13px;line-height:1.7;color:#8d9aaa;margin:0 0 16px}
-.browse-caption{font-size:11px;color:#a1abb7;margin:12px 0 0;text-align:center}
-.map-search{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:15px;background:white;color:#8a97a8;padding:15px;box-shadow:0 2px 12px #00000008;font-size:14px;text-align:left}
+.browse-detail{font-size:13px;line-height:1.7;color:#587265;margin:0 0 16px}
+.browse-caption{font-size:11px;color:#587265;margin:12px 0 0;text-align:center}
+.map-search{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:15px;background:#F7F9F7;color:#587265;padding:15px;box-shadow:0 2px 12px #00000008;font-size:14px;text-align:left}
 .map-svg [role=button]{cursor:pointer}
-.map-svg [role=button]:focus-visible{outline:3px solid #98bffd;outline-offset:5px}
+.map-svg [role=button]:focus-visible{outline:3px solid #4CA83A;outline-offset:5px}
 @media(max-width:380px){.browse-panel{bottom:275px}.browse-sheet{bottom:66px}.browse-sheet h2{font-size:18px}}

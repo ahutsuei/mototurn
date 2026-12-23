@@ -24,7 +24,7 @@
     t=clamp(Number.isFinite(t)?t:0,0,32);
     if(t<reminderTime(distance))return {id:'approach',label:'下個路口左轉',detail:'沿規劃路線行駛',eyebrow:`${distanceAt(t)} 公尺後`,signal:null};
     if(t<9)return {id:'right',label:'提前靠右',detail:'確認右側安全，依標線行駛',eyebrow:`${distanceAt(t)} 公尺後`,signal:null};
-    if(t<16)return {id:'enter',label:'通過路口後進區',detail:'依號誌直行，沿藍色路線進入',eyebrow:'前方待轉區',signal:null};
+    if(t<16)return {id:'enter',label:'通過路口後進區',detail:'依號誌直行，沿綠色路線進入',eyebrow:'前方待轉區',signal:null};
     if(t<23)return {id:'wait',label:'停等號誌',detail:'等候此行進方向綠燈',eyebrow:'已進入待轉區',signal:'red'};
     if(t<29)return {id:'go',label:'確認安全後直行',detail:'沿路線完成第二段通行',eyebrow:'綠燈亮起',signal:'green'};
     return {id:'done',label:'兩段式左轉完成',detail:'繼續沿原路線行駛',eyebrow:'已完成',signal:null};

@@ -1,0 +1,29 @@
+/* MotoTurn 配色：綠色為主，橘色只留給待轉區與停等 */
+:root{--lime:#92FF5F;--green:#0F3B27;--soft:#F7F9F7;--orange:#FF7036;--ice:#BFF2F0;--mint:#CFF1D2;background:var(--green)}
+body{background:var(--green)}
+.site-header a,.intro-actions a{color:#B4CDBC}
+.site-header .site-brand,.intro h1{color:var(--soft)}
+.intro .eyebrow,.journey .current{color:var(--lime)}
+.intro-description,.interaction-hint,.prototype-note,.journey{color:#B4CDBC}
+.journey i{background:#4D7460}
+.intro-actions button{background:var(--lime);color:var(--green);font-weight:600}
+.site-header a:focus-visible,.intro a:focus-visible,.intro-actions button:focus-visible{outline-color:var(--lime)}
+.phone{border-color:#08281A;outline-color:#5C846F;box-shadow:0 25px 65px #0006}
+.brand-icon,.toast{color:var(--lime)}
+.tabbar button.active{font-weight:600}
+.tabbar button .icon{width:46px;height:26px;padding:2px 12px;border-radius:20px}
+.tabbar button.active .icon{background:var(--lime)}
+.scene-buttons button{background:var(--mint);color:var(--green)}
+.place-icon{background:var(--mint);color:var(--green)}
+.toggle:checked{background:var(--green)}
+.toggle:checked:after{background:var(--lime)}
+.save-button.saved{background:var(--mint)}
+.save-button.saved .icon{fill:var(--lime)}
+.complete-icon{background:var(--lime);color:var(--green)}
+.real-map{background:#E4EEE6}
+.real-map .leaflet-tile-pane{filter:grayscale(1) sepia(.45) hue-rotate(70deg) saturate(.9) brightness(1.03)}
+
+/* 只顯示手機：說明區與頁首隱藏（元素保留，程式仍會用到） */
+.site-header,.intro{display:none}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;gap:0;min-height:100vh;min-height:100svh;max-width:none;padding:20px 16px}
+.phone-wrap{max-width:min(420px,max(350px,calc((100vh - 40px)*.46)))}
