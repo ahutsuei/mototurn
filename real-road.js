@@ -141,6 +141,11 @@ async function scooterRoute(at){
     const names=m.begin_street_names||m.street_names||[];
     return {name:names.find(n=>!/^\d/.test(n))||names[0]||'',index:m.begin_shape_index,type:m.type<=3?'depart':m.type<=6?'arrive':m.type<=8?'new name':m.type===26||m.type===27?'roundabout':'turn'};
   });
+  // 起點離道路太近時，略過開頭幾公尺的無名路段
+  if(steps.length>2&&leg.maneuvers[0].length<.03){
+    const cut=steps[1].index;steps.shift();coordinates.splice(0,cut);
+    steps.forEach(x=>{x.index-=cut;});steps[0].type='depart';
+  }
   return {coordinates,steps,snap:Math.hypot((end[0]-at[0])*101900,(end[1]-at[1])*110700)};
 }
 function loadRoute(){
@@ -158,25 +163,31 @@ function along(p,c,d){d=Math.max(0,Math.min(c.at(-1),d));let i=1;while(i<c.lengt
 function buildTrip(route){
   const [lon0,lat0]=route.coordinates[0],kx=111320*Math.cos(lat0*Math.PI/180),ky=110700;
   const toXY=c=>[(c[0]-lon0)*kx,(c[1]-lat0)*ky],toLL=p=>[lat0+p[1]/ky,lon0+p[0]/kx];
-  const src=route.coordinates.map(toXY),cum=measure(src),total=cum.at(-1),roads=[],turns=[],path=[];
+  const src=route.coordinates.map(toXY),cum=measure(src),total=cum.at(-1),roads=[],turns=[],path=[],guides=[];
   let from=0,done=-1;
   route.steps.forEach((step,k)=>{
     let i=step.index??from;
     if(step.index===undefined){const l=toXY(step.location);for(let j=from;j<src.length;j++){const gap=Math.hypot(src[j][0]-l[0],src[j][1]-l[1]);if(gap<Math.hypot(src[i][0]-l[0],src[i][1]-l[1])-.01)i=j;if(gap<1)break;}}
     from=i;const d=cum[i];if(step.type!=='arrive')roads.push([d,step.name||'未命名道路']);
-    if(!k||/arrive|new name|roundabout|rotary/.test(step.type)||d-50<done||d+45>total)return;
+    if(step.type==='arrive'){guides.push({d:total,name:'',text:'抵達目的地'});return;}
+    if(!k)return;
     const J=src[i],u=unit(along(src,cum,d-20),J),n=unit(J,along(src,cum,d+20));
     const angle=Math.atan2(u[0]*n[1]-u[1]*n[0],u[0]*n[0]+u[1]*n[1])*180/Math.PI;
-    if(angle<40||angle>150)return;
+    const round=/roundabout|rotary/.test(step.type),size=Math.abs(angle),side=angle>0?'左':'右';
+    if(!round&&size<25)return;
+    const guide={d,name:step.name||'未命名道路',text:round?'進入圓環':size>150?'迴轉':size<50?'靠'+side:side+'轉'};guides.push(guide);
+    if(round||step.type==='new name'||d-50<done||d+45>total||angle<40||angle>150)return;
     src.forEach((p,j)=>{if(cum[j]>done&&cum[j]<d-45)path.push(p);});
     const right=[u[1],-u[0]],a=path.length;
     path.push(along(src,cum,d-45),add(J,u,-25,right,3),add(J,u,4,right,4),add(J,u,10,n,-7),add(J,u,6,n,12),along(src,cum,d+40));
-    turns.push({a,u,n,box:path[a+3],road:step.name||'下一條路'});done=d+40;
+    turns.push({a,d,guide,u,n,box:path[a+3],road:step.name||'下一條路'});done=d+40;
   });
   src.forEach((p,j)=>{if(cum[j]>done)path.push(p);});
   const c=measure(path);
   for(const t of turns){t.start=c[t.a];t.cross=t.start+45;t.stop=c[t.a+3];t.exit=c[t.a+5];}
-  return {path,c,total:c.at(-1),km:total/1000,roads,turns,toLL};
+  // 待轉路徑會讓里程略為改變，換算成實際播放里程
+  for(const g of guides){const t=turns.find(t=>t.guide===g),prev=turns.filter(t=>t.d<g.d).at(-1);g.s=t?t.cross:g.name?g.d+(prev?prev.exit-prev.d-40:0):c.at(-1);if(t)g.text='左轉，準備待轉';}
+  return {guides,path,c,total:c.at(-1),km:total/1000,roads,turns,toLL};
 }
 
 /* ---------- 提醒階段與語音 ---------- */
@@ -206,7 +217,7 @@ function speak(id){
 /* ---------- 地圖畫面 ---------- */
 function html(){
   const name=esc(dest?dest.name:'斗六火車站');
-  return `<style>.view.real-view{bottom:69px}.rr-pop{display:grid;gap:4px;font-size:13px}.rr-pop strong{font-size:15px;color:#0F3B27}.rr-pop small{color:#587265;font-size:12px}.rr-pop button{margin-top:7px;padding:11px;font-size:14px}.real-map .leaflet-popup-content-wrapper{border-radius:16px}.real-map-title strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr-alert{position:absolute;top:12px;left:12px;right:12px;z-index:460;display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px 16px;color:#fff;box-shadow:0 6px 20px #18334d40}.rr-alert[hidden]{display:none}.rr-alert b{font-size:25px;white-space:nowrap}.rr-alert strong{display:block;font-size:17px}.rr-alert span{font-size:13px}.real-sheet .rr-row2{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-bottom:14px}.rr-row2 button{padding:14px 8px}</style><section class="view real-view"><div class="real-map" id="realMap" aria-label="雲科大至${name}路線地圖"></div><div class="rr-alert" id="rrAlert" hidden><b id="rrBig"></b><div role="status"><strong id="rrTitle"></strong><span id="rrSub"></span></div></div><div class="real-map-title" id="rrName"><strong>雲科大 → ${name}</strong><span>點地圖任一處，就能前往那裡</span></div><div class="real-map-tools"><button data-real="fit">全程</button><button data-real="follow" aria-pressed="true">跟隨</button></div><section class="real-sheet"><div class="real-route-heading"><h2 id="realDistance">規劃中</h2><span><button class="muted-button" data-fav-toggle>${favText()}</button><button class="muted-button" data-action="view" data-view="home">更換目的地</button></span></div><p id="realRoad">正在載入路線</p><div class="rr-row2"><button class="primary rr-sim" id="rrSim" data-real="sim" disabled>載入地圖中</button><button class="secondary" id="realPlay" data-real="play" disabled>播放全程</button></div><label class="real-progress-label" for="realProgress"><span>全程進度</span><output id="realPercent">0%</output></label><input id="realProgress" type="range" min="0" max="100" step="0.1" value="0" aria-label="路線進度"><p class="real-note">待轉區位置與燈號為模擬，未核實現場規定。實際行駛請依現場標誌、標線。</p></section></section>${typeof tabs==='function'?tabs('map'):''}`;
+  return `<style>.view.real-view{bottom:69px}.rr-pop{display:grid;gap:4px;font-size:13px}.rr-pop strong{font-size:15px;color:#0F3B27}.rr-pop small{color:#587265;font-size:12px}.rr-pop button{margin-top:7px;padding:11px;font-size:14px}.real-map .leaflet-popup-content-wrapper{border-radius:16px}.real-map-title strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr-alert{position:absolute;top:12px;left:12px;right:12px;z-index:460;display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px 16px;color:#fff;box-shadow:0 6px 20px #18334d40}.rr-alert[hidden]{display:none}.rr-alert b{font-size:25px;white-space:nowrap}.rr-alert strong{display:block;font-size:17px}.rr-alert span{font-size:13px}.real-sheet .rr-row2{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-bottom:6px}.rr-row2 button{padding:14px 8px}</style><section class="view real-view"><div class="real-map" id="realMap" aria-label="雲科大至${name}路線地圖"></div><div class="rr-alert" id="rrAlert" hidden><b id="rrBig"></b><div role="status"><strong id="rrTitle"></strong><span id="rrSub"></span></div></div><div class="real-map-title" id="rrName"><strong id="rrNext">規劃路線中</strong><span id="rrNextSub">往 ${name}</span></div><div class="real-map-tools"><button data-real="fit">全程</button><button data-real="follow" aria-pressed="true">跟隨</button></div><section class="real-sheet"><div class="real-route-heading"><h2 id="realDistance">規劃中</h2><span><button class="muted-button" data-fav-toggle>${favText()}</button><button class="muted-button" data-action="view" data-view="home">更換目的地</button></span></div><p id="realRoad">正在載入路線</p><div class="rr-row2"><button class="primary rr-sim" id="rrSim" data-real="sim" disabled>載入地圖中</button><button class="secondary" id="realPlay" data-real="play" disabled>播放全程</button></div></section></section>${typeof tabs==='function'?tabs('map'):''}`;
 }
 function destroy(){epoch++;cancelAnimationFrame(frame);playing=false;silence();const old=map;map=null;trip=null;try{old?.remove();}catch(e){console.warn('地圖清理失敗',e);}}
 function fit(){map.fitBounds(L.latLngBounds(trip.path.map(trip.toLL)),{paddingTopLeft:[30,85],paddingBottomRight:[65,25],animate:false});}
@@ -215,20 +226,28 @@ function update(){
   const p=trip.toLL(along(trip.path,trip.c,s)),now=phase(),key=now?now.id+trip.turns.indexOf(now.t):'';
   marker.setLatLng(p);
   if(key!==shown){
-    const zoom=now?(now.id==='right'?18:19):16;
+    const zoom=now&&now.id!=='right'?19:rideZoom();
     if(follow&&playing)map.setView(p,zoom,{animate:false});
     if(now){$('rrTitle').textContent=now.title;$('rrSub').textContent=now.sub;[$('rrAlert').style.background,$('rrAlert').style.color,$('rrBig').style.color]=COLORS[now.id];if(playing)speak(now.id);}
     shown=key;
-  }else if(follow&&playing)map.panTo(p,{animate:false});
+  }else if(follow&&playing)map.getZoom()<RIDE_MIN_ZOOM?map.setView(p,rideZoom(),{animate:false}):map.panTo(p,{animate:false});
   $('rrAlert').hidden=!now;$('rrName').hidden=!!now;if(now)$('rrBig').textContent=now.big;
-  $('realProgress').value=s/trip.total*100;$('realPercent').textContent=Math.round(s/trip.total*100)+'%';
-  $('realRoad').textContent=s>=trip.total?'已抵達目的地':trip.roads.filter(r=>r[0]<=s+1).at(-1)?.[1]||'';
+  $('realRoad').textContent=s>=trip.total?'已抵達目的地':'往'+(dest?dest.name:'斗六火車站')+' · '+(trip.roads.filter(r=>r[0]<=s+1).at(-1)?.[1]||'');showNext();
   const n=trip.turns.length,simOn=playing&&mode==='sim';
   $('rrSim').disabled=!n;$('rrSim').textContent=!n?'沒有左轉路口':simOn?'暫停模擬':`待轉提醒${n>1?` ${simIndex%n+1}/${n}`:''}`;
   $('realPlay').disabled=false;$('realPlay').textContent=playing&&mode==='full'?'暫停':'播放全程';
 }
+// 騎乘中地圖不小於 17 級（約看得到前後 150 公尺），路口再放大；長途快轉時用 17 級避免閃爍
+const RIDE_MIN_ZOOM=17;
+const rideZoom=()=>trip.total>9000&&!phase()?RIDE_MIN_ZOOM:18;
+function showNext(){
+  const g=trip.guides.find(g=>g.s>s+1);
+  if(!g){$('rrNext').textContent='已抵達目的地';$('rrNextSub').textContent=dest?dest.name:'斗六火車站';return;}
+  const m=g.s-s,far=m<1000?Math.max(10,Math.round(m/10)*10)+' 公尺後':(m/1000).toFixed(1)+' 公里後';
+  $('rrNext').textContent=g.name?'下一個路口：'+g.name:'前方目的地：'+(dest?dest.name:'斗六火車站');$('rrNextSub').textContent=far+g.text;
+}
 function stop(){playing=false;cancelAnimationFrame(frame);silence();update();}
-function run(next){mode=next;playing=true;shown='';last=performance.now();cancelAnimationFrame(frame);update();frame=requestAnimationFrame(tick);}
+function run(next){mode=next;playing=true;shown=null;last=performance.now();cancelAnimationFrame(frame);update();frame=requestAnimationFrame(tick);}
 function tick(time){
   if(!playing||!map)return;
   const dt=Math.min(.1,Math.max(0,(time-last)/1000));last=time;
@@ -298,11 +317,10 @@ async function mount(){
     map.on('dragstart',()=>{follow=false;document.querySelector('[data-real="follow"]').setAttribute('aria-pressed','false');});
     $('realDistance').textContent=trip.km.toFixed(1)+' 公里';
     document.querySelector('.real-view').onclick=onClick;
-    $('realProgress').oninput=e=>{const v=Number(e.target.value)/100*trip.total;mode='full';waited=trip.turns.find(t=>v>=t.stop&&v<=t.exit+20)||null;s=v;stop();};
     update();
   }catch(e){
     console.error(e);if(token!==epoch||!$('rrSim'))return;
-    $('realDistance').textContent='載入失敗';$('realRoad').textContent='無法前往這裡，可能沒有道路相連或網路中斷，請更換目的地。';$('rrSim').textContent='無法模擬';
+    $('realDistance').textContent='載入失敗';$('rrNext').textContent='無法規劃路線';$('realRoad').textContent='無法前往這裡，可能沒有道路相連或網路中斷，請更換目的地。';$('rrSim').textContent='無法模擬';
   }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop();});
