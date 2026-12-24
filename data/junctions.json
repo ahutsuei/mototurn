@@ -1,0 +1,489 @@
+{
+ "note": "機車左轉規定，由人工查證。status：required 需待轉、optional 可待轉也可直接左轉、direct 可直接左轉、null 未查證",
+ "junctions": [
+  {
+   "id": "j1",
+   "name": "大學路三段 × 中山路",
+   "at": [
+    120.5379618,
+    23.6967889
+   ],
+   "approaches": [
+    {
+     "id": "j1-1",
+     "from": "中山路",
+     "to": "大學路二段",
+     "dir": "南",
+     "heading": 184,
+     "status": null
+    },
+    {
+     "id": "j1-2",
+     "from": "大學路二段",
+     "to": "中山路",
+     "dir": "西南",
+     "heading": 245,
+     "status": null
+    },
+    {
+     "id": "j1-3",
+     "from": "中山路",
+     "to": "大學路三段",
+     "dir": "北",
+     "heading": 356,
+     "status": null
+    },
+    {
+     "id": "j1-4",
+     "from": "大學路三段",
+     "to": "中山路",
+     "dir": "東",
+     "heading": 79,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j2",
+   "name": "中山路 × 明德路",
+   "at": [
+    120.5380553,
+    23.6979935
+   ],
+   "approaches": [
+    {
+     "id": "j2-1",
+     "from": "中山路",
+     "to": "明德路",
+     "dir": "南",
+     "heading": 183,
+     "status": null
+    },
+    {
+     "id": "j2-2",
+     "from": "明德路",
+     "to": "中山路",
+     "dir": "西",
+     "heading": 281,
+     "status": null
+    },
+    {
+     "id": "j2-3",
+     "from": "中山路",
+     "to": "明德路",
+     "dir": "北",
+     "heading": 4,
+     "status": null
+    },
+    {
+     "id": "j2-4",
+     "from": "明德路",
+     "to": "中山路",
+     "dir": "東",
+     "heading": 103,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j3",
+   "name": "中山路 × 龍潭路",
+   "at": [
+    120.538142,
+    23.6941188
+   ],
+   "approaches": [
+    {
+     "id": "j3-1",
+     "from": "中山路",
+     "to": "龍潭路",
+     "dir": "北",
+     "heading": 356,
+     "status": null
+    },
+    {
+     "id": "j3-2",
+     "from": "龍潭路",
+     "to": "中山路",
+     "dir": "東",
+     "heading": 78,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j4",
+   "name": "明德路 × 明德陸橋",
+   "at": [
+    120.5318278,
+    23.6998776
+   ],
+   "approaches": [
+    {
+     "id": "j4-1",
+     "from": "明德路",
+     "to": "公明路",
+     "dir": "西",
+     "heading": 275,
+     "status": null
+    },
+    {
+     "id": "j4-2",
+     "from": "公明路",
+     "to": "明德陸橋",
+     "dir": "北",
+     "heading": 358,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j5",
+   "name": "大學路三段 × 府文路",
+   "at": [
+    120.5277691,
+    23.6951985
+   ],
+   "approaches": [
+    {
+     "id": "j5-1",
+     "from": "府文路",
+     "to": "大學路三段",
+     "dir": "南",
+     "heading": 185,
+     "status": null
+    },
+    {
+     "id": "j5-2",
+     "from": "大學路三段",
+     "to": "府文路",
+     "dir": "西",
+     "heading": 260,
+     "status": null
+    },
+    {
+     "id": "j5-3",
+     "from": "府文路",
+     "to": "大學路三段",
+     "dir": "北",
+     "heading": 3,
+     "status": null
+    },
+    {
+     "id": "j5-4",
+     "from": "大學路三段",
+     "to": "府文路",
+     "dir": "東北",
+     "heading": 66,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j6",
+   "name": "大學路二段 × 明德路",
+   "at": [
+    120.5409883,
+    23.697412
+   ],
+   "approaches": [
+    {
+     "id": "j6-1",
+     "from": "新昌街",
+     "to": "明德路",
+     "dir": "北",
+     "heading": 19,
+     "status": null
+    },
+    {
+     "id": "j6-2",
+     "from": "大學路二段",
+     "to": "明德路",
+     "dir": "東",
+     "heading": 77,
+     "status": null
+    },
+    {
+     "id": "j6-3",
+     "from": "明德路",
+     "to": "大學路二段",
+     "dir": "東南",
+     "heading": 118,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j7",
+   "name": "大學路二段 × 鎮南路",
+   "at": [
+    120.5421662,
+    23.6977847
+   ],
+   "approaches": [
+    {
+     "id": "j7-1",
+     "from": "大學路二段",
+     "to": "鎮南路",
+     "dir": "西",
+     "heading": 252,
+     "status": null
+    },
+    {
+     "id": "j7-2",
+     "from": "鎮南路",
+     "to": "大學路二段",
+     "dir": "北",
+     "heading": 342,
+     "status": null
+    },
+    {
+     "id": "j7-3",
+     "from": "大學路二段",
+     "to": "鎮南路",
+     "dir": "東北",
+     "heading": 59,
+     "status": null
+    },
+    {
+     "id": "j7-4",
+     "from": "鎮南路",
+     "to": "大學路二段",
+     "dir": "南",
+     "heading": 162,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j8",
+   "name": "府文路 × 雲林路二段",
+   "at": [
+    120.5267387,
+    23.6998614
+   ],
+   "approaches": [
+    {
+     "id": "j8-1",
+     "from": "雲林路二段",
+     "to": "府文路",
+     "dir": "西南",
+     "heading": 220,
+     "status": null
+    },
+    {
+     "id": "j8-2",
+     "from": "府文路",
+     "to": "雲林路二段",
+     "dir": "西北",
+     "heading": 326,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j9",
+   "name": "保長路 × 雲林路二段",
+   "at": [
+    120.5344476,
+    23.7052006
+   ],
+   "approaches": [
+    {
+     "id": "j9-3",
+     "from": "雲林路二段",
+     "to": "保長路",
+     "dir": "東北",
+     "heading": 51,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j10",
+   "name": "雲林路一段 × 雲林路二段",
+   "at": [
+    120.5359289,
+    23.7062534
+   ],
+   "approaches": [
+    {
+     "id": "j10-1",
+     "from": "雲林路二段",
+     "to": "保源二街",
+     "dir": "東北",
+     "heading": 52,
+     "status": null
+    },
+    {
+     "id": "j10-2",
+     "from": "保源二街",
+     "to": "雲林路一段",
+     "dir": "東南",
+     "heading": 151,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j12",
+   "name": "大學路三段 × 雲林路二段",
+   "at": [
+    120.5216388,
+    23.6963453
+   ],
+   "approaches": [
+    {
+     "id": "j12-1",
+     "from": "雲林路二段",
+     "to": "大學路三段",
+     "dir": "西南",
+     "heading": 215,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j13",
+   "name": "中山路 × 西平路",
+   "at": [
+    120.5397828,
+    23.7065226
+   ],
+   "approaches": [
+    {
+     "id": "j13-1",
+     "from": "中山路",
+     "to": "城頂街",
+     "dir": "西南",
+     "heading": 210,
+     "status": null
+    },
+    {
+     "id": "j13-2",
+     "from": "太平路",
+     "to": "城頂街",
+     "dir": "西",
+     "heading": 250,
+     "status": null
+    },
+    {
+     "id": "j13-4",
+     "from": "中山路",
+     "to": "城頂街",
+     "dir": "東北",
+     "heading": 25,
+     "status": null
+    },
+    {
+     "id": "j13-5",
+     "from": "城頂街",
+     "to": "西平路",
+     "dir": "東",
+     "heading": 71,
+     "status": null
+    },
+    {
+     "id": "j13-6",
+     "from": "西平路",
+     "to": "太平路",
+     "dir": "南",
+     "heading": 169,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j14",
+   "name": "西平路 × 雲林路一段",
+   "at": [
+    120.5392592,
+    23.7081992
+   ],
+   "approaches": [
+    {
+     "id": "j14-1",
+     "from": "雲林路一段",
+     "to": "西平路",
+     "dir": "西南",
+     "heading": 215,
+     "status": null
+    },
+    {
+     "id": "j14-2",
+     "from": "西平路",
+     "to": "雲林路一段",
+     "dir": "北",
+     "heading": 338,
+     "status": null
+    },
+    {
+     "id": "j14-3",
+     "from": "雲林路一段",
+     "to": "西平路",
+     "dir": "東北",
+     "heading": 60,
+     "status": null
+    },
+    {
+     "id": "j14-4",
+     "from": "西平路",
+     "to": "雲林路一段",
+     "dir": "東南",
+     "heading": 146,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "j15",
+   "name": "中山路 × 興北街",
+   "at": [
+    120.541583,
+    23.709315
+   ],
+   "approaches": [
+    {
+     "id": "j15-1",
+     "from": "中山路",
+     "to": "中華路",
+     "dir": "西南",
+     "heading": 211,
+     "status": null
+    },
+    {
+     "id": "j15-2",
+     "from": "中華路",
+     "to": "中山路",
+     "dir": "西",
+     "heading": 278,
+     "status": null
+    },
+    {
+     "id": "j15-3",
+     "from": "中山路",
+     "to": "興北街",
+     "dir": "東北",
+     "heading": 30,
+     "status": null
+    },
+    {
+     "id": "j15-4",
+     "from": "雲林路一段",
+     "to": "興北街",
+     "dir": "東",
+     "heading": 73,
+     "status": null
+    },
+    {
+     "id": "j15-5",
+     "from": "興北街",
+     "to": "中山路",
+     "dir": "東南",
+     "heading": 145,
+     "status": null
+    }
+   ]
+  }
+ ]
+}

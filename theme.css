@@ -27,3 +27,13 @@ body{background:var(--green)}
 .site-header,.intro{display:none}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;gap:0;min-height:100vh;min-height:100svh;max-width:none;padding:20px 16px}
 .phone-wrap{max-width:min(420px,max(350px,calc((100vh - 40px)*.46)))}
+
+/* 真的手機：全螢幕，不顯示外框與假的狀態列 */
+@media(max-width:600px){
+html,body{height:100%;margin:0;overflow:hidden;background:var(--soft)}
+.workspace{display:block;padding:0;min-height:0}
+.phone-wrap{max-width:none;width:100%}
+.phone{position:fixed;inset:0;width:auto;height:auto;aspect-ratio:auto;border:0;outline:0;border-radius:0;box-shadow:none}
+.statusbar,.home-indicator{display:none}
+.app{inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+}
