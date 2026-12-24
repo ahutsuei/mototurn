@@ -15,7 +15,8 @@
      "to": "大學路二段",
      "dir": "南",
      "heading": 184,
-     "status": null
+     "status": "required",
+     "note": "街景 2024/7：有兩段式左轉標誌，附牌「機慢車兩段左轉」"
     },
     {
      "id": "j1-2",
@@ -23,7 +24,8 @@
      "to": "中山路",
      "dir": "西南",
      "heading": 245,
-     "status": null
+     "status": "required",
+     "note": "街景 2024/7：右側有兩段式左轉標誌"
     },
     {
      "id": "j1-3",
@@ -31,7 +33,8 @@
      "to": "大學路三段",
      "dir": "北",
      "heading": 356,
-     "status": null
+     "status": "required",
+     "note": "街景 2024/7：號誌旁有兩段式左轉標誌"
     },
     {
      "id": "j1-4",
@@ -39,7 +42,8 @@
      "to": "中山路",
      "dir": "東",
      "heading": 79,
-     "status": null
+     "status": "required",
+     "note": "街景 2024/7：號誌旁有兩段式左轉標誌"
     }
    ]
   },
@@ -57,7 +61,8 @@
      "to": "明德路",
      "dir": "南",
      "heading": 183,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j2-2",
@@ -65,7 +70,8 @@
      "to": "中山路",
      "dir": "西",
      "heading": 281,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j2-3",
@@ -73,7 +79,8 @@
      "to": "明德路",
      "dir": "北",
      "heading": 4,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j2-4",
@@ -81,7 +88,8 @@
      "to": "中山路",
      "dir": "東",
      "heading": 103,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     }
    ]
   },
@@ -99,7 +107,8 @@
      "to": "龍潭路",
      "dir": "北",
      "heading": 356,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j3-2",
@@ -107,7 +116,8 @@
      "to": "中山路",
      "dir": "東",
      "heading": 78,
-     "status": null
+     "status": "optional",
+     "note": "街景 2024/7：有待轉格，沒看到兩段式左轉標誌"
     }
    ]
   },
@@ -125,7 +135,8 @@
      "to": "公明路",
      "dir": "西",
      "heading": 275,
-     "status": null
+     "status": "required",
+     "note": "街景 2024/7：號誌旁有兩段式左轉標誌"
     },
     {
      "id": "j4-2",
@@ -133,7 +144,8 @@
      "to": "明德陸橋",
      "dir": "北",
      "heading": 358,
-     "status": null
+     "status": null,
+     "note": "街景 2024/7：沒看到標誌，路口被車擋住，看不出有沒有待轉格"
     }
    ]
   },
@@ -151,7 +163,8 @@
      "to": "大學路三段",
      "dir": "南",
      "heading": 185,
-     "status": null
+     "status": null,
+     "note": "街景 2022/3 沒看到標誌；2024/7 路面剛重鋪，標線還沒畫好"
     },
     {
      "id": "j5-2",
@@ -159,7 +172,8 @@
      "to": "府文路",
      "dir": "西",
      "heading": 260,
-     "status": null
+     "status": null,
+     "note": "街景 2022/3 有待轉格；2024/7 路面剛重鋪，標誌可能被樹擋住"
     },
     {
      "id": "j5-3",
@@ -167,7 +181,8 @@
      "to": "大學路三段",
      "dir": "北",
      "heading": 3,
-     "status": null
+     "status": null,
+     "note": "街景 2021/9 沒看到標誌，疑似有待轉格；2024/7 路面剛重鋪"
     },
     {
      "id": "j5-4",
@@ -175,7 +190,8 @@
      "to": "府文路",
      "dir": "東北",
      "heading": 66,
-     "status": null
+     "status": "required",
+     "note": "街景 2024/7：右側有兩段式左轉標誌"
     }
    ]
   },
@@ -193,7 +209,8 @@
      "to": "明德路",
      "dir": "北",
      "heading": 19,
-     "status": null
+     "status": null,
+     "note": "街景 2024/7：視線被樹擋住，看不清楚"
     },
     {
      "id": "j6-2",
@@ -201,7 +218,8 @@
      "to": "明德路",
      "dir": "東",
      "heading": 77,
-     "status": null
+     "status": "optional",
+     "note": "街景 2024/7：有待轉格，沒看到兩段式左轉標誌"
     },
     {
      "id": "j6-3",
@@ -209,7 +227,8 @@
      "to": "大學路二段",
      "dir": "東南",
      "heading": 118,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     }
    ]
   },
@@ -227,7 +246,8 @@
      "to": "鎮南路",
      "dir": "西",
      "heading": 252,
-     "status": null
+     "status": "required",
+     "note": "街景 2024/7：號誌上方有兩段式左轉標誌"
     },
     {
      "id": "j7-2",
@@ -235,7 +255,8 @@
      "to": "大學路二段",
      "dir": "北",
      "heading": 342,
-     "status": null
+     "status": "optional",
+     "note": "街景 2024/7：有待轉格，沒看到兩段式左轉標誌"
     },
     {
      "id": "j7-3",
@@ -243,7 +264,8 @@
      "to": "鎮南路",
      "dir": "東北",
      "heading": 59,
-     "status": null
+     "status": "required",
+     "note": "街景 2024/7：號誌上方有兩段式左轉標誌"
     },
     {
      "id": "j7-4",
@@ -251,7 +273,8 @@
      "to": "大學路二段",
      "dir": "南",
      "heading": 162,
-     "status": null
+     "status": "optional",
+     "note": "街景 2024/7：有待轉格，沒看到兩段式左轉標誌"
     }
    ]
   },
@@ -269,7 +292,8 @@
      "to": "府文路",
      "dir": "西南",
      "heading": 220,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j8-2",
@@ -277,7 +301,8 @@
      "to": "雲林路二段",
      "dir": "西北",
      "heading": 326,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     }
    ]
   },
@@ -295,7 +320,8 @@
      "to": "保長路",
      "dir": "東北",
      "heading": 51,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     }
    ]
   },
@@ -313,7 +339,8 @@
      "to": "保源二街",
      "dir": "東北",
      "heading": 52,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j10-2",
@@ -321,7 +348,8 @@
      "to": "雲林路一段",
      "dir": "東南",
      "heading": 151,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     }
    ]
   },
@@ -339,7 +367,8 @@
      "to": "大學路三段",
      "dir": "西南",
      "heading": 215,
-     "status": null
+     "status": null,
+     "note": "街景 2022/3：有待轉格，遠處疑似有藍色標誌，看不清楚"
     }
    ]
   },
@@ -357,7 +386,8 @@
      "to": "城頂街",
      "dir": "西南",
      "heading": 210,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j13-2",
@@ -365,7 +395,8 @@
      "to": "城頂街",
      "dir": "西",
      "heading": 250,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j13-4",
@@ -373,7 +404,8 @@
      "to": "城頂街",
      "dir": "東北",
      "heading": 25,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j13-5",
@@ -381,7 +413,8 @@
      "to": "西平路",
      "dir": "東",
      "heading": 71,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j13-6",
@@ -389,7 +422,8 @@
      "to": "太平路",
      "dir": "南",
      "heading": 169,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     }
    ]
   },
@@ -407,7 +441,8 @@
      "to": "西平路",
      "dir": "西南",
      "heading": 215,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j14-2",
@@ -415,7 +450,8 @@
      "to": "雲林路一段",
      "dir": "北",
      "heading": 338,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j14-3",
@@ -423,7 +459,8 @@
      "to": "西平路",
      "dir": "東北",
      "heading": 60,
-     "status": null
+     "status": "optional",
+     "note": "街景 2024/7：有待轉格，沒看到兩段式左轉標誌"
     },
     {
      "id": "j14-4",
@@ -431,7 +468,8 @@
      "to": "雲林路一段",
      "dir": "東南",
      "heading": 146,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     }
    ]
   },
@@ -449,7 +487,8 @@
      "to": "中華路",
      "dir": "西南",
      "heading": 211,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j15-2",
@@ -457,7 +496,8 @@
      "to": "中山路",
      "dir": "西",
      "heading": 278,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j15-3",
@@ -465,7 +505,8 @@
      "to": "興北街",
      "dir": "東北",
      "heading": 30,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j15-4",
@@ -473,7 +514,8 @@
      "to": "興北街",
      "dir": "東",
      "heading": 73,
-     "status": null
+     "status": "direct",
+     "note": "街景 2024/7：兩個位置都沒看到待轉標誌或待轉格"
     },
     {
      "id": "j15-5",
@@ -481,7 +523,8 @@
      "to": "中山路",
      "dir": "東南",
      "heading": 145,
-     "status": null
+     "status": "direct",
+     "note": "街景 2022/10：兩個位置都沒看到待轉標誌或待轉格"
     }
    ]
   }

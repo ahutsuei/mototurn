@@ -149,7 +149,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- 待轉規定：人工查證的路口資料 ---------- */
 let junctions=[];
-const junctionData=json('data/junctions.json').then(d=>{junctions=d.junctions;}).catch(()=>{});
+const junctionData=json('data/junctions.json?v=2').then(d=>{junctions=d.junctions;}).catch(()=>{});
 const survey=()=>{try{return JSON.parse(localStorage.getItem('mototurn-survey')||'{}')||{};}catch{return {};}};
 // 回傳 required 需待轉、optional 皆可、direct 可直接左轉；沒有資料時為 null
 function ruleFor([lat,lon],heading){
@@ -216,7 +216,7 @@ function buildTrip(route){
     const guide={d,name:step.name||'未命名道路',text:round?'進入圓環':size>150?'迴轉':size<50?'靠'+side:side+'轉'};guides.push(guide);
     if(round||step.type==='new name'||d-50<done||d+45>total||angle<40||angle>150)return;
     const rule=ruleFor(toLL(J),(Math.atan2(u[0],u[1])*180/Math.PI+360)%360);
-    if(rule==='direct'){guide.text='左轉，可直接左轉';return;}
+    if(rule==='direct'){guide.text='左轉，未見待轉標誌';return;}
     src.forEach((p,j)=>{if(cum[j]>done&&cum[j]<d-45)path.push(p);});
     const right=[u[1],-u[0]],a=path.length;
     path.push(along(src,cum,d-45),add(J,u,-25,right,3),add(J,u,4,right,4),add(J,u,10,n,-7),add(J,u,6,n,12),along(src,cum,d+40));
@@ -279,7 +279,7 @@ function update(){
   const p=trip.toLL(along(trip.path,trip.c,s)),now=phase(),key=now?now.id+trip.turns.indexOf(now.t):'';
   marker.setLatLng(p);
   if(key!==shown){
-    const zoom=now&&now.id!=='right'?19:rideZoom();
+    const zoom=now&&now.id!=='right'?18:rideZoom();
     if(follow&&playing)map.setView(p,zoom,{animate:false});
     if(now){$('rrTitle').textContent=now.title;$('rrSub').textContent=now.sub;[$('rrAlert').style.background,$('rrAlert').style.color,$('rrBig').style.color]=COLORS[now.id];if(playing)speak(now.id);}
     shown=key;
@@ -292,8 +292,8 @@ function update(){
   $('realPlay').disabled=false;$('realPlay').textContent=playing&&mode==='full'?'暫停':'播放全程';
 }
 // 騎乘中地圖不小於 17 級（約看得到前後 150 公尺），路口再放大；長途快轉時用 17 級避免閃爍
-const RIDE_MIN_ZOOM=17;
-const rideZoom=()=>trip.total>9000&&!phase()?RIDE_MIN_ZOOM:18;
+const RIDE_MIN_ZOOM=16;
+const rideZoom=()=>trip.total>9000&&!phase()?RIDE_MIN_ZOOM:17;
 function showRemaining(){
   const m=trip.total-s,text=m>=995?(m/1000).toFixed(1)+' 公里':Math.round(m/10)*10+' 公尺';
   $('realDistance').textContent=m<1?'已抵達':s>0?'剩 '+text:text;
@@ -361,7 +361,7 @@ async function mount(){
     const [data,route]=await Promise.all([mapData,loadRoute(),junctionData]);
     if(token!==epoch||!$('realMap'))return;
     trip=buildTrip(route);
-    map=L.map('realMap',{zoomControl:false,preferCanvas:true,minZoom:7,maxZoom:19});
+    map=L.map('realMap',{zoomControl:false,preferCanvas:true,minZoom:7,maxZoom:18});
     fit();
     map.createPane('network').style.zIndex=150;
     L.control.zoom({position:'topright'}).addTo(map);
@@ -369,7 +369,7 @@ async function mount(){
     map.attributionControl.addAttribution('<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>');
     const major=f=>['primary','secondary','tertiary'].includes(f.properties.highway);
     L.geoJSON(data,{pane:'network',style:f=>f.properties.kind==='building'?{color:'#CADBCE',weight:.5,fillColor:'#DDE9DF',fillOpacity:1}:f.properties.kind==='park'?{color:'#B5E2BA',weight:1,fillColor:'#CFF1D2',fillOpacity:1}:{color:'#fff',weight:major(f)?7:3}}).addTo(map);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,maxNativeZoom:16}).addTo(map);
     const renderer=L.svg(),line=trip.path.map(trip.toLL),draw=(pts,color,weight)=>L.polyline(pts,{renderer,color,weight,opacity:.95}).addTo(map);
     draw(line,'#fff',13);draw(line,'#0F3B27',10);draw(line,'#92FF5F',5);
     for(const t of trip.turns){
